@@ -353,8 +353,9 @@
                         ;
                         ;   * loadAddr = STA $0200,X
 
- JSR LoadFile           ; Load the SCRN file of size $0880 at $0200 (though this
-                        ; isn't actually used)
+ JSR LoadFile           ; Load the SCRN file of size $0880 at $0200, so we can
+                        ; copy it back into screen memory to reverse the screen
+                        ; corruption from the loading process
 
  JSR SetFilename        ; Set the filename in comnam to ELB1
 
@@ -408,7 +409,7 @@ EQUS "ELB1"
 
 .comnam
 
-EQUS "SCRN                          "
+ EQUS "SCRN                          "
 
 ; ******************************************************************************
 ;
