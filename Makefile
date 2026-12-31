@@ -142,12 +142,7 @@ ifeq ($(variant-number), 1)
 	cp 3-assembled-output/CODE2.bin 5-compiled-game-disks/nine#0x5000.bin
 	cp 3-assembled-output/MOVER.bin 5-compiled-game-disks/mover#0x0300.bin
   endif
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/elitepic#0x2000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/nine#0x5000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/bee#0x3b00.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/four#0x4000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/mover#0x0300.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 3-assembled-output/readme.txt
+	$(DISKM8) -shell-batch 1-source-files/other-files/ib-disk/diskm8-shell.txt
   ifeq ($(OS), Windows_NT)
 	del /q /f 5-compiled-game-disks\*.bin
   else
@@ -170,11 +165,7 @@ ifeq ($(variant-number), 5)
 	cp 3-assembled-output/ELB.bin 5-compiled-game-disks/elb1#0x4000.bin
 	cp 3-assembled-output/SEC3.bin 5-compiled-game-disks/sec3#0x2000.bin
   endif
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/scrn#0x2000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/elb1#0x4000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/ela#0x0a00.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/sec3#0x2000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 3-assembled-output/readme.txt
+	$(DISKM8) -shell-batch 1-source-files/other-files/4am-crack/diskm8-shell.txt
   ifeq ($(OS), Windows_NT)
 	del /q /f 5-compiled-game-disks\*.bin
   else
