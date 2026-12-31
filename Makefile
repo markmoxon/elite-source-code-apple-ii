@@ -170,10 +170,10 @@ ifeq ($(variant-number), 5)
 	cp 3-assembled-output/ELB.bin 5-compiled-game-disks/elb1#0x4000.bin
 	cp 3-assembled-output/SEC3.bin 5-compiled-game-disks/sec3#0x2000.bin
   endif
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/sec3#0x2000.bin
 	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/scrn#0x2000.bin
 	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/elb1#0x4000.bin
 	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/ela#0x0a00.bin
+	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/sec3#0x2000.bin
 	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 3-assembled-output/readme.txt
   ifeq ($(OS), Windows_NT)
 	del /q /f 5-compiled-game-disks\*.bin
