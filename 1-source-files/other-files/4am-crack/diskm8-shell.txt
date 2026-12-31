@@ -1,0 +1,6 @@
+mount 5-compiled-game-disks/elite-apple-flicker-free-4am-crack.dsk
+put 5-compiled-game-disks/scrn#0x2000.bin
+put 5-compiled-game-disks/elb1#0x4000.bin
+put 5-compiled-game-disks/ela#0x0a00.bin
+put 5-compiled-game-disks/sec3#0x2000.bin
+put 3-assembled-output/readme.txt

@@ -91,7 +91,7 @@
 ;
 ; ******************************************************************************
 
- ORG $00F0
+ ORG $00F0              ; Set the assembly address to $00F0
 
 .ztemp0
 
@@ -127,7 +127,7 @@
 ;
 ; ******************************************************************************
 
- ORG $0300
+ ORG $0300              ; Set the assembly address to $0300
 
 .track
 
@@ -209,7 +209,7 @@
 ;
 ; ******************************************************************************
 
- ORG $25D6
+ ORG $25D6              ; Set the assembly address to $25D6
 
 .buffer
 
@@ -269,7 +269,7 @@
 ;
 ; ******************************************************************************
 
- ORG CODE%
+ ORG CODE%              ; Set the assembly address to CODE%
 
 ; ******************************************************************************
 ;
@@ -353,8 +353,9 @@
                         ;
                         ;   * loadAddr = STA $0200,X
 
- JSR LoadFile           ; Load the SCRN file of size $0880 at $0200 (though this
-                        ; isn't actually used)
+ JSR LoadFile           ; Load the SCRN file of size $0880 at $0200, so we can
+                        ; copy it back into screen memory to reverse the screen
+                        ; corruption from the loading process
 
  JSR SetFilename        ; Set the filename in comnam to ELB1
 
@@ -408,7 +409,7 @@ EQUS "ELB1"
 
 .comnam
 
-EQUS "SCRN                          "
+ EQUS "SCRN                          "
 
 ; ******************************************************************************
 ;

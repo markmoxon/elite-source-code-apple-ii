@@ -12508,6 +12508,7 @@ Reload at &EE0
 S.C.IANTOK &EE0  &1C99  &EE0  &EE0 
 Saving file '3-assembled-output/IANTOK.bin'
 .FONT
+     1CA0   00 00 00 ... INCBIN "1-source-files/fonts/A.FLOWY.bin"
 P% = &1FA0 
 S.C.DATA &B00  &1FA0  &B00  &B00 
 Saving file '3-assembled-output/DATA.unprot.bin'
@@ -37876,30 +37877,42 @@ G% = &459C
 NA2% = &4D8C 
 .elitea
 elitea = &4000 
+     4000   4C 6D 45 ... INCBIN "3-assembled-output/ELTA.bin"
 .eliteb
 eliteb = &4E11 
+     4E11   00 08 25 ... INCBIN "3-assembled-output/ELTB.bin"
 .elitec
 elitec = &5817 
+     5817   A5 0C 05 ... INCBIN "3-assembled-output/ELTC.bin"
 .elited
 elited = &641D 
+     641D   4A 85 08 ... INCBIN "3-assembled-output/ELTD.bin"
 .elitee
 elitee = &7109 
+     7109   A2 05 B5 ... INCBIN "3-assembled-output/ELTE.bin"
 .elitef
 elitef = &799E 
+     799E   A5 31 8D ... INCBIN "3-assembled-output/ELTF.bin"
 .eliteg
 eliteg = &86F9 
+     86F9   20 40 76 ... INCBIN "3-assembled-output/ELTG.bin"
 .eliteh
 eliteh = &9050 
+     9050   A5 2B 29 ... INCBIN "3-assembled-output/ELTH.bin"
 .elitei
 elitei = &9501 
+     9501   60 A9 00 ... INCBIN "3-assembled-output/ELTI.bin"
 .elitej
 elitej = &962F 
+     962F   43 4F 4D ... INCBIN "3-assembled-output/ELTJ.bin"
 .elitek
 elitek = &9BCC 
+     9BCC   01 02 04 ... INCBIN "3-assembled-output/ELTK.bin"
 F% = &A2E4 
 P% = &A2E4 
 .ships
 ships = &A300 
+     A300   A0 A3 9E ... INCBIN "3-assembled-output/SHIPS.bin"
      BF92   00
      BF93   5C
      BF94   A0
@@ -39119,6 +39132,10 @@ Saving file '3-assembled-output/SEC3.bin'
      0B5D   3A
      0B5E   45
      0B5F   51
+     0B60   4C 32 24 ... INCBIN "3-assembled-output/DATA.bin"
+     2000   C0 AA D5 ... INCBIN "1-source-files/images/4am-crack/A.SCREEN1.bin"
+     27FF   00 C0 80 ... INCBIN "1-source-files/images/4am-crack/A.SCREEN2.bin"
+     4000   70 B1 2D ... INCBIN "3-assembled-output/CODE2.bin"
      7000   C5
      7001   20
      7002   1A
@@ -39408,6 +39425,7 @@ Saving file '3-assembled-output/SEC3.bin'
      711E   38
      711F   71
 .endA
+     7120   4C 6D 45 ... INCBIN "3-assembled-output/CODE1.bin"
 .endB
 P% = &C120 
 S.A.ELA &A00  &7120  &A00  &A00 

@@ -10,7 +10,8 @@ DISKM8?=diskm8
 #
 #   variant=<release>   Build the specified variant:
 #
-#                         ib-disk (default)
+#                         4am-crack (default)
+#                         ib-disk
 #                         source-disk-build (the binaries we get from running a build)
 #                         source-disk-code-files (the CODE* binaries already on the source disk)
 #                         source-disk-elt-files (the ELT* binaries already on the source disk)
@@ -39,9 +40,9 @@ DISKM8?=diskm8
 #
 # _VARIANT
 #   1 = Ian Bell's game disk
-#   2 = source disk build (the binaries from running a build of the source disk)
-#   3 = source disk CODE files (the CODE* binaries already on the source disk)
-#   4 = source disk ELT files (the ELT* binaries already on the source disk)
+#   2 = Source disk build (the binaries from running a build of the source disk)
+#   3 = Source disk CODE files (the CODE* binaries already on the source disk)
+#   4 = Source disk ELT files (the ELT* binaries already on the source disk)
 #   5 = 4am crack (default)
 #
 # _MAX_COMMANDER
@@ -128,7 +129,7 @@ endif
 apple-disk:
 ifeq ($(variant-number), 1)
   ifeq ($(OS), Windows_NT)
-	del /Q /F 5-compiled-game-disks\*.bin
+	del /q /f 5-compiled-game-disks\*.bin
 	copy 1-source-files\other-files\$(folder)\blank.dsk 5-compiled-game-disks\elite-apple$(suffix).dsk
 	copy 1-source-files\images\$(folder)\A.SCREEN.bin 5-compiled-game-disks\elitepic#0x2000.bin
 	copy 3-assembled-output\DATA.bin 5-compiled-game-disks\bee#0x3b00.bin
@@ -144,21 +145,16 @@ ifeq ($(variant-number), 1)
 	cp 3-assembled-output/CODE2.bin 5-compiled-game-disks/nine#0x5000.bin
 	cp 3-assembled-output/MOVER.bin 5-compiled-game-disks/mover#0x0300.bin
   endif
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/elitepic#0x2000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/nine#0x5000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/bee#0x3b00.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/four#0x4000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/mover#0x0300.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 3-assembled-output/readme.txt
+	$(DISKM8) -shell-batch 1-source-files/other-files/ib-disk/diskm8-shell.txt
   ifeq ($(OS), Windows_NT)
-	del /Q /F 5-compiled-game-disks\*.bin
+	del /q /f 5-compiled-game-disks\*.bin
   else
 	rm -fr 5-compiled-game-disks/*.bin
   endif
 endif
 ifeq ($(variant-number), 5)
   ifeq ($(OS), Windows_NT)
-	del /Q /F 5-compiled-game-disks\*.bin
+	del /q /f 5-compiled-game-disks\*.bin
 	copy 1-source-files\other-files\$(folder)\blank.dsk 5-compiled-game-disks\elite-apple$(suffix).dsk
 	copy 1-source-files\images\$(folder)\A.SCREEN1.bin 5-compiled-game-disks\elitepic#0x2000.bin
 	copy 3-assembled-output\ELA.bin 5-compiled-game-disks\ela#0x0a00.bin
@@ -172,13 +168,9 @@ ifeq ($(variant-number), 5)
 	cp 3-assembled-output/ELB.bin 5-compiled-game-disks/elb1#0x4000.bin
 	cp 3-assembled-output/SEC3.bin 5-compiled-game-disks/sec3#0x2000.bin
   endif
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/sec3#0x2000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/scrn#0x2000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/elb1#0x4000.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 5-compiled-game-disks/ela#0x0a00.bin
-	$(DISKM8) -with-disk 5-compiled-game-disks/elite-apple$(suffix).dsk -file-put 3-assembled-output/readme.txt
+	$(DISKM8) -shell-batch 1-source-files/other-files/4am-crack/diskm8-shell.txt
   ifeq ($(OS), Windows_NT)
-	del /Q /F 5-compiled-game-disks\*.bin
+	del /q /f 5-compiled-game-disks\*.bin
   else
 	rm -fr 5-compiled-game-disks/*.bin
   endif

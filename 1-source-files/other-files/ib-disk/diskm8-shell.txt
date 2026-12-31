@@ -1,0 +1,7 @@
+mount 5-compiled-game-disks/elite-apple-flicker-free-ib-disk.dsk
+put 5-compiled-game-disks/elitepic#0x2000.bin
+put 5-compiled-game-disks/nine#0x5000.bin
+put 5-compiled-game-disks/bee#0x3b00.bin
+put 5-compiled-game-disks/four#0x4000.bin
+put 5-compiled-game-disks/mover#0x0300.bin
+put 3-assembled-output/readme.txt
